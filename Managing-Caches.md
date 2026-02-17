@@ -1,0 +1,80 @@
+# Managing Caches
+
+## Settings Panel Overview
+
+The Cache Manager settings panel displays all cache definitions in a table with the following columns:
+
+| Column | Description |
+|--------|-------------|
+| Name | Cache definition name |
+| Enabled | Whether the cache is active |
+| Max Size | Maximum number of entries (Guava `maximumSize`) |
+| Eviction (min) | Minutes of inactivity before an entry expires (Guava `expireAfterAccess`) |
+| Memory | Estimated memory usage (B / KB / MB / GB) |
+| Lookups | Total lookup count (hits + misses) since server start |
+
+## Filtering
+
+Type in the filter field above the table to filter definitions by name. The filter uses case-insensitive matching and updates in real time.
+
+## Creating a Cache Definition
+
+Click **New** in the left task pane to open the cache definition dialog.
+
+### Field Reference
+
+| Field | Required | Default | Description |
+|-------|----------|---------|-------------|
+| Name | Yes | — | Unique name used to reference this cache from channel code |
+| Enabled | No | Checked | Uncheck to disable the cache without deleting it |
+| Driver | Yes | — | Select a JDBC driver from the dropdown. Choose **Custom** to enter a driver class manually |
+| Driver Class | Yes | — | Fully qualified JDBC driver class name (auto-filled when selecting a built-in driver) |
+| URL | Yes | — | JDBC connection URL. Click **Insert URL Template** for a driver-specific template |
+| Username | No | — | Database username |
+| Password | No | — | Database password |
+| SQL | Yes | — | Parameterized SQL query. Use `?` as the placeholder for the lookup key |
+| Key Column | No | — | Column name in the result set to use as the cache key |
+| Value Column | No | — | Column name in the result set to use as the cache value |
+| Max Size | No | 10,000 | Maximum number of entries before Guava evicts the least-recently-used |
+| Eviction (min) | No | 60 | Minutes since last access before an entry is eligible for eviction |
+
+### Test Connection
+
+Click **Test Connection** to verify the database is reachable with the current dialog values. This does not require saving first.
+
+### Test Query
+
+Click **Test Query** to run the SQL query with a sample key you provide. The result shows the key and value that would be cached. This does not require saving first.
+
+## Editing a Cache Definition
+
+Select a row in the table and click **Edit**, or double-click the row. The same dialog opens with the current values pre-filled.
+
+Changes take effect immediately after saving. If the cache already has entries in memory, they remain until evicted or until you refresh the cache.
+
+## Duplicating a Cache Definition
+
+Select a row and click **Duplicate**. A new definition is created with the name "Copy of [original name]" and all other fields copied. The new definition opens in the edit dialog so you can adjust it before saving.
+
+## Deleting a Cache Definition
+
+Select a row and click **Delete**. A confirmation dialog appears. Deleting a definition removes it from the database and invalidates the associated in-memory cache immediately.
+
+## Enable / Disable
+
+Each cache definition has an **Enabled** checkbox. Disabling a cache:
+
+- Prevents new lookups from loading data
+- Preserves the definition for later re-enabling
+- Does not delete any stored configuration
+
+This is useful for temporarily disabling a cache during database maintenance without losing the definition.
+
+## Refreshing a Cache
+
+Select a row and click **Refresh Cache**. This re-fetches from the database only the entries currently in the in-memory cache. It does not load new keys that have never been looked up.
+
+Use refresh when the underlying data has changed and you want the cache to reflect the updates without restarting the server.
+
+---
+[← Getting Started](Getting-Started) | [Next: Cache Inspector →](Cache-Inspector)

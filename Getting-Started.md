@@ -1,0 +1,54 @@
+# Getting Started
+
+This page walks through creating your first cache definition and using it from a channel.
+
+## Create a Cache Definition
+
+1. Open the OIE Administrator and navigate to **Settings > Cache Manager**.
+
+2. Click **New** in the left task pane.
+
+3. Fill in the cache definition fields:
+   - **Name**: A descriptive name (e.g., `facility-config`)
+   - **Driver**: Select your database driver from the dropdown, or choose **Custom** and enter the driver class manually
+   - **URL**: The JDBC connection URL for your external database
+   - **Username** / **Password**: Database credentials
+   - **SQL**: A parameterized query with `?` as the key placeholder, e.g.:
+     ```sql
+     SELECT site_code, config_json FROM facilities WHERE site_code = ?
+     ```
+   - **Key Column**: The result column to use as the cache key (e.g., `site_code`)
+   - **Value Column**: The result column to use as the cache value (e.g., `config_json`)
+
+4. Leave **Max Size** and **Eviction** at their defaults (10,000 entries and 60 minutes) or adjust as needed.
+
+## Test Before Saving
+
+- Click **Test Connection** to verify the database is reachable with the provided credentials.
+- Click **Test Query** to run the SQL with a sample key and confirm it returns the expected result.
+
+Both tests use the values currently entered in the dialog — you do not need to save first.
+
+## Save
+
+Click **Save**. The cache definition appears in the settings table and is immediately available.
+
+## Use in a Channel
+
+In any channel's JavaScript context (filter, transformer, preprocessor, etc.):
+
+```javascript
+var config = $g('cache').lookup('facility-config', $('siteCode'));
+```
+
+- Returns the cached `String` value, or `null` if the key is not found.
+- The first call for a given key loads from the database. Subsequent calls return from memory.
+
+## Next Steps
+
+- [Managing Caches](Managing-Caches) — Full reference for all definition fields and settings panel features
+- [Cache Inspector](Cache-Inspector) — View statistics and browse cached entries
+- [Using Caches in Channels](Using-Caches-in-Channels) — Detailed channel API documentation
+
+---
+[← Installation](Installation) | [Next: Managing Caches →](Managing-Caches)
