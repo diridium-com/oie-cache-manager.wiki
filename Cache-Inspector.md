@@ -31,7 +31,7 @@ Below the statistics, a sortable table shows every entry currently in the cache:
 | Key | The cache key |
 | Value | The cached value, truncated to 100 characters. Hover over the cell to see the full value in a tooltip |
 | Loaded At | Timestamp when the entry was loaded from the database (`yyyy-MM-dd HH:mm:ss`) |
-| Hits | Number of times this specific entry has been returned from cache |
+| Accesses | Number of times this specific entry has been looked up (hits and misses that returned this key) |
 
 Click any column header to sort.
 

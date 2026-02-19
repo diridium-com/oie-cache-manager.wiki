@@ -57,6 +57,26 @@ Eviction and refresh serve different purposes:
 
 If you need the cache to reflect database changes, use refresh. Do not rely on eviction for correctness.
 
+## Connection Ballooning During Cold Cache
+
+**Symptom:** The external database shows a spike in connection count when the cache is cold (e.g., after a server restart or cache refresh), especially on channels with many processing threads.
+
+Each cache definition has its own HikariCP connection pool to the external database. When a cache is cold and multiple threads simultaneously request different uncached keys, the pool opens connections up to the configured maximum. Once the cache is warm, connections sit idle in the pool and lookups return from memory without touching the database.
+
+Guava serializes concurrent loads for the **same** key, so 10 threads requesting the same key only open 1 connection.
+
+**Max Connections setting:**
+
+Each cache definition has a **Max Connections** setting (default 5) that sets the HikariCP pool size — the maximum number of concurrent database connections for that cache. If more threads attempt cache loads than the limit allows, excess threads will wait for a connection to be returned to the pool. Tune this based on what your external database can handle:
+
+| Scenario | Recommended Max Connections |
+|----------|-----------------------------|
+| Lightweight external DB or shared instance | 2–3 |
+| Dedicated external DB, moderate load | 5 (default) |
+| High-throughput channels with many unique keys | 10–20 |
+
+> **Note:** This limit is per cache definition. If you have 3 cache definitions each set to 5, the total concurrent connections across all caches could be up to 15.
+
 ## Plugin Not Appearing
 
 **Symptom:** The Cache Manager tab does not appear in Settings after installation.
@@ -69,4 +89,4 @@ If you need the cache to reflect database changes, use refresh. Do not rely on e
 | Installation error | Check server logs for plugin loading errors during startup |
 
 ---
-[← REST API](REST-API) | [Home](Home)
+[← REST API](REST-API) | [Security Considerations →](Security-Considerations)

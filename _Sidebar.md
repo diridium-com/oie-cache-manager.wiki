@@ -8,3 +8,4 @@
 * [[Using Caches in Channels]]
 * [[REST API]]
 * [[Troubleshooting]]
+* [[Security Considerations]]

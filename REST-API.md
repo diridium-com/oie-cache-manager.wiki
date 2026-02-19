@@ -68,6 +68,8 @@ POST /api/extensions/oie-cache-manager/definitions
 
 **Response:** The created `CacheDefinition` object (with assigned `id`)
 
+**Validation:** Returns `400 Bad Request` if any required field is missing or invalid. See [Validation Rules](#validation-rules).
+
 **Permission:** `SERVER_SETTINGS_EDIT`
 
 ---
@@ -86,6 +88,8 @@ PUT /api/extensions/oie-cache-manager/definitions/{id}
 **Body:** `CacheDefinition` object with updated fields
 
 **Response:** The updated `CacheDefinition` object
+
+**Validation:** Returns `400 Bad Request` if any required field is missing or invalid. See [Validation Rules](#validation-rules).
 
 **Permission:** `SERVER_SETTINGS_EDIT`
 
@@ -223,9 +227,24 @@ GET /api/extensions/oie-cache-manager/definitions/{id}/snapshot
 
 **Response:** `CacheSnapshot` object containing:
 - `statistics` — `CacheStatistics` object
-- `entries` — List of `CacheEntry` objects, each with `key`, `value`, `loadedAtMillis`, `hitCount`
+- `entries` — List of `CacheEntry` objects, each with `key`, `value`, `loadedAtMillis`, `accessCount`
 
 **Permission:** `SERVER_SETTINGS_VIEW`
+
+## Validation Rules
+
+The Create and Update endpoints validate the `CacheDefinition` body before processing. If validation fails, the server returns `400 Bad Request` with a descriptive error message.
+
+| Field | Rule |
+|-------|------|
+| `name` | Required, must not be blank |
+| `driver` | Required, must not be blank |
+| `url` | Required, must not be blank |
+| `query` | Required, must not be blank |
+| `valueColumn` | Required, must not be blank |
+| `maxSize` | Must be non-negative (0 means unlimited) |
+| `evictionDurationMinutes` | Must be non-negative (0 means no time-based eviction) |
+| `maxConnections` | Must be at least 1 |
 
 ---
 [← Using Caches in Channels](Using-Caches-in-Channels) | [Next: Troubleshooting →](Troubleshooting)

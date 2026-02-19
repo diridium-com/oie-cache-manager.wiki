@@ -37,6 +37,7 @@ Click **New** in the left task pane to open the cache definition dialog.
 | Value Column | No | — | Column name in the result set to use as the cache value |
 | Max Size | No | 10,000 | Maximum number of entries before Guava evicts the least-recently-used |
 | Eviction (min) | No | 60 | Minutes since last access before an entry is eligible for eviction |
+| Max Connections | No | 5 | Maximum concurrent JDBC connections to the external database for this cache. Limits connection storms during cold-cache scenarios. See [Troubleshooting > Connection Ballooning](Troubleshooting#connection-ballooning-during-cold-cache) |
 
 ### Test Connection
 
@@ -72,7 +73,9 @@ This is useful for temporarily disabling a cache during database maintenance wit
 
 ## Refreshing a Cache
 
-Select a row and click **Refresh Cache**. This re-fetches from the database only the entries currently in the in-memory cache. It does not load new keys that have never been looked up.
+Select a row and click **Refresh Cache**. After confirmation, the operation re-fetches from the database every entry currently in the in-memory cache. It does not load new keys that have never been looked up.
+
+The refresh is **synchronous** — it blocks until all entries have been reloaded from the database. A success message appears when the refresh is complete.
 
 Use refresh when the underlying data has changed and you want the cache to reflect the updates without restarting the server.
 
