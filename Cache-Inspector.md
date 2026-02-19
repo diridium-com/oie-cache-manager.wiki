@@ -8,7 +8,7 @@ Select a cache definition row in the settings panel and click **Show Cache** in 
 
 ## Statistics
 
-The top section displays seven statistics:
+The top section displays eight statistics:
 
 | Statistic | Description |
 |-----------|-------------|
@@ -19,6 +19,7 @@ The top section displays seven statistics:
 | Misses | Total lookups that required a database call to load the value |
 | Evictions | Entries removed due to max size or expiration |
 | Total DB Time | Cumulative time spent waiting on database loads (cache misses only) |
+| Est. Without Cache | Approximate total time that would have been spent on database calls if every lookup had been a cache miss. Calculated as *Avg Load × total lookups*. This is a rough estimate — actual database performance may vary under different load conditions |
 
 Click the **?** button in the top-right corner to display these descriptions in a help dialog.
 

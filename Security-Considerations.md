@@ -19,6 +19,8 @@ Cache definitions include JDBC credentials (username and password) for connectin
 
 Legacy plaintext passwords from earlier versions are transparently decrypted on read and will be re-encrypted on the next save (create or update).
 
+If the encryptor is unavailable when reading a cache definition (e.g., during a key rotation), the password field will appear **empty** in the admin UI. The administrator must re-enter the password and save the definition. The server log will contain a warning with details.
+
 Administrators should be aware that:
 
 - The REST API returns decrypted passwords in cache definitions to any user with `SERVER_SETTINGS_VIEW` permission

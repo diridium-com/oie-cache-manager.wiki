@@ -57,6 +57,10 @@ Eviction and refresh serve different purposes:
 
 If you need the cache to reflect database changes, use refresh. Do not rely on eviction for correctness.
 
+### Partial Refresh Failures
+
+If some keys fail to reload during a refresh (e.g., the external database is intermittently unavailable), the OIE Event Log will show **"Refresh Completed (N failures)"** instead of "Refresh Completed". Failed keys are evicted from the cache and will be reloaded from the database on the next lookup. Check the server log for per-key error details.
+
 ## Connection Ballooning During Cold Cache
 
 **Symptom:** The external database shows a spike in connection count when the cache is cold (e.g., after a server restart or cache refresh), especially on channels with many processing threads.
