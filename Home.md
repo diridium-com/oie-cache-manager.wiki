@@ -7,7 +7,7 @@ The plugin does not own the data — external databases are the source of truth.
 ## How It Works
 
 1. An administrator defines a cache: name, JDBC connection, parameterized SQL query, key/value columns
-2. Channel code calls `$g('cache').lookup('cache-name', key)`
+2. Channel code calls `$g('cache-name').lookup(key)`
 3. On the first call for a given key, the plugin runs the SQL query against the external database and stores the result in memory
 4. Subsequent calls for the same key return instantly from the cache — no database round-trip
 5. Entries are evicted automatically based on max size and inactivity timeout

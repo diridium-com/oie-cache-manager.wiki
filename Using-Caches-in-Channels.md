@@ -2,14 +2,14 @@
 
 ## The Lookup API
 
-The plugin registers a `CacheLookup` object in the global map at server startup. Call it from any JavaScript context in a channel:
+Each enabled cache definition registers a `CacheLookup` object in the global map under its name. Call it from any JavaScript context in a channel:
 
 ```javascript
-var value = $g('cache').lookup('cache-name', key);
+var value = $g('cache-name').lookup(key);
 ```
 
 **Parameters:**
-- `cache-name` — The name of the cache definition (as configured in the admin UI)
+- `cache-name` — The name of the cache definition (as configured in the admin UI), used as the global map key
 - `key` — The lookup key (String). This value is bound to the `?` placeholder in the cache's SQL query
 
 **Returns:** The cached `String` value, or `null` if the key was not found in the database.
@@ -34,7 +34,7 @@ In a channel transformer:
 
 ```javascript
 var siteCode = msg['MSH']['MSH.4']['MSH.4.1'].toString();
-var configJson = $g('cache').lookup('facility-config', siteCode);
+var configJson = $g('facility-config').lookup(siteCode);
 
 if (configJson != null) {
     var config = JSON.parse(configJson);
@@ -48,7 +48,7 @@ If the database is unreachable or the query fails, the `lookup` call throws an e
 
 ```javascript
 try {
-    var value = $g('cache').lookup('facility-config', key);
+    var value = $g('facility-config').lookup(key);
 } catch (e) {
     logger.error('Cache lookup failed: ' + e.message);
     // Handle the error — use a default, route to error channel, etc.

@@ -2,7 +2,7 @@
 
 ## Cache Returns Null
 
-**Symptom:** `$g('cache').lookup('cache-name', key)` returns `null` when you expect a value.
+**Symptom:** `$g('cache-name').lookup(key)` returns `null` when you expect a value.
 
 | Cause | Solution |
 |-------|----------|

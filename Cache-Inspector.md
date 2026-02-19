@@ -45,7 +45,7 @@ Click **Refresh** at the bottom of the dialog to reload the statistics and entri
 The bottom of the dialog shows the lookup call for this cache:
 
 ```
-$g('cache').lookup('cache-name', key)
+$g('cache-name').lookup(key)
 ```
 
 This is a non-editable reference showing the exact syntax to use in channel code.

@@ -38,7 +38,7 @@ Click **Save**. The cache definition appears in the settings table and is immedi
 In any channel's JavaScript context (filter, transformer, preprocessor, etc.):
 
 ```javascript
-var config = $g('cache').lookup('facility-config', $('siteCode'));
+var config = $g('facility-config').lookup($('siteCode'));
 ```
 
 - Returns the cached `String` value, or `null` if the key is not found.
