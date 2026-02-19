@@ -24,14 +24,12 @@ If the encryptor is unavailable when reading a cache definition (e.g., during a 
 Administrators should be aware that:
 
 - The REST API returns decrypted passwords in cache definitions to any user with `SERVER_SETTINGS_VIEW` permission
-- Ensure the OIE REST API is accessed over TLS to protect credentials in transit
 - Passwords are decrypted in memory at runtime for JDBC connections — this is inherent to any system that connects to databases
 
 ### Recommendations
 
 - Restrict direct access to the OIE application database to essential personnel
 - Use dedicated service accounts with minimal privileges for cache database connections — avoid reusing credentials that grant broader access
-- Ensure the OIE REST API is accessed over TLS to protect credentials in transit
 - Grant `SERVER_SETTINGS_VIEW` only to users who need it
 
 ---
