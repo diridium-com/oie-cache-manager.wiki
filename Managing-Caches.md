@@ -81,9 +81,9 @@ This is useful for temporarily disabling a cache during database maintenance wit
 
 ## Refreshing a Cache
 
-Select a row and click **Refresh Cache**. After confirmation, the operation re-fetches from the database every entry currently in the in-memory cache. It does not load new keys that have never been looked up.
+Select a row and click **Refresh Cache**. After confirmation, the plugin queues a background operation that walks through every entry currently in the in-memory cache, invalidates each key individually, and re-fetches it from the external database before moving to the next. It does not load new keys that have never been looked up.
 
-The refresh is **synchronous** — it blocks until all entries have been reloaded from the database. A success message appears when the refresh is complete.
+The refresh runs on a background thread — the request returns immediately and the cache continues serving lookups normally while the refresh is in progress. A confirmation dialog tells you the refresh has been queued. Check the OIE Events page for a **"Refresh Completed"** (or **"Refresh Completed (N failures)"**) event to confirm it finished.
 
 Use refresh when the underlying data has changed and you want the cache to reflect the updates without restarting the server.
 
