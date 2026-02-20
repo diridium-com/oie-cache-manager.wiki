@@ -43,6 +43,26 @@ if (state != null) {
 }
 ```
 
+## Complex Values
+
+Cache values are not limited to simple strings. A query can return JSON objects, delimited lists, or any other text format — the plugin stores and returns the value as-is.
+
+For example, a zip code cache could return a full JSON record per key:
+
+<img src="images/complex.png" width="600" alt="Cache Inspector showing JSON blob values">
+
+In channel code, parse the returned string as needed:
+
+```javascript
+var raw = $g('zip').lookup(zip);
+if (raw != null) {
+    var info = JSON.parse(raw);
+    var state = info.state;
+    var county = info.county;
+    var timezone = info.timezone;
+}
+```
+
 ## Error Handling
 
 If the database is unreachable or the query fails, the `lookup` call throws an exception. Handle this in your channel code:
