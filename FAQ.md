@@ -40,6 +40,14 @@ Many tables are large but only a fraction of keys are used. Lazy loading keeps m
 
 Each cache may point at a different database with different capacity. Per-cache pools allow independent tuning and isolate failures. See [Connection Ballooning During Cold Cache](Troubleshooting#connection-ballooning-during-cold-cache) for tuning guidance.
 
+## What about vendor-provided APIs for lookup data?
+
+Many vendors provide API endpoints for their data, and for some use cases those APIs are absolutely the right choice — particularly when the API provides business logic, real-time data, or context that a simple key-value lookup can't capture.
+
+But not every lookup warrants an API call. For relatively static reference data — code tables, facility configs, mapping tables — the data doesn't change often enough to justify the overhead of a network round-trip on every request. A local cache hit is sub-millisecond with no network dependency. An API call, even on a fast local network, adds latency, serialization overhead, and a runtime dependency on the vendor's service being available. When a channel processes high volumes and needs several lookups per message, that cost adds up quickly.
+
+The cache plugin is a good fit when the data is simple, relatively stable, and just needs to be looked up fast — regardless of whether the vendor also offers an API for it.
+
 ## How fast is it?
 
 Cache hits are served directly from memory — no network round-trip, no database query, no connection overhead.
