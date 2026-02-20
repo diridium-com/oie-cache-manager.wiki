@@ -34,4 +34,5 @@ The plugin does not own the data — external databases are the source of truth.
 - [Using Caches in Channels](Using-Caches-in-Channels)
 - [REST API](REST-API)
 - [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
 - [Security Considerations](Security-Considerations)

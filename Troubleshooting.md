@@ -93,4 +93,4 @@ Each cache definition has a **Max Connections** setting (default 5) that sets th
 | Installation error | Check server logs for plugin loading errors during startup |
 
 ---
-[← REST API](REST-API) | [Security Considerations →](Security-Considerations)
+[← REST API](REST-API) | [FAQ →](FAQ)

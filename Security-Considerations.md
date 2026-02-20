@@ -33,4 +33,4 @@ Administrators should be aware that:
 - Grant `SERVER_SETTINGS_VIEW` only to users who need it
 
 ---
-[← Troubleshooting](Troubleshooting) | [Home](Home)
+[← FAQ](FAQ) | [Home](Home)
