@@ -6,6 +6,8 @@ The Cache Inspector provides a read-only, point-in-time view of a cache's statis
 
 Select a cache definition row in the settings panel and click **Show Cache** in the left task pane.
 
+<img src="images/8.png" width="600" alt="Cache Inspector showing statistics and entries">
+
 ## Statistics
 
 The top section displays eight statistics:
@@ -22,6 +24,8 @@ The top section displays eight statistics:
 | Est. Without Cache | Approximate total time that would have been spent on database calls if every lookup had been a cache miss. Calculated as *Avg Load × total lookups*. This is a rough estimate — actual database performance may vary under different load conditions |
 
 Click the **?** button in the top-right corner to display these descriptions in a help dialog.
+
+<img src="images/15.png" width="350" alt="Cache Statistics Help dialog">
 
 ## Entries Table
 

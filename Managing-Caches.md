@@ -13,6 +13,8 @@ The Cache Manager settings panel displays all cache definitions in a table with 
 | Memory | Estimated memory usage (B / KB / MB / GB) |
 | Lookups | Total lookup count (hits + misses) since server start |
 
+<img src="images/7.png" width="600" alt="Cache Manager settings panel with definitions table">
+
 ## Filtering
 
 Type in the filter field above the table to filter definitions by name. The filter uses case-insensitive matching and updates in real time.
@@ -20,6 +22,8 @@ Type in the filter field above the table to filter definitions by name. The filt
 ## Creating a Cache Definition
 
 Click **New** in the left task pane to open the cache definition dialog.
+
+<img src="images/3.png" width="500" alt="New Cache Definition dialog">
 
 ### Field Reference
 
@@ -43,9 +47,13 @@ Click **New** in the left task pane to open the cache definition dialog.
 
 Click **Test Connection** to verify the database is reachable with the current dialog values. This does not require saving first.
 
+<img src="images/4.png" width="350" alt="Connection test successful">
+
 ### Test Query
 
 Click **Test Query** to run the SQL query with a sample key you provide. The result shows the key and value that would be cached. This does not require saving first.
+
+<img src="images/5.png" width="350" alt="Query test result showing key and value">
 
 ## Editing a Cache Definition
 

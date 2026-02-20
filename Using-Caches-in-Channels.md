@@ -24,6 +24,8 @@ var value = $g('cache-name').lookup(key);
 
 ## Example
 
+<img src="images/17.png" width="600" alt="Channel JavaScript editor with cache lookup call">
+
 A cache named `facility-config` is configured with:
 
 ```sql

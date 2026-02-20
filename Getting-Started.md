@@ -8,6 +8,8 @@ This page walks through creating your first cache definition and using it from a
 
 2. Click **New** in the left task pane.
 
+<img src="images/3.png" width="500" alt="New Cache Definition dialog">
+
 3. Fill in the cache definition fields:
    - **Name**: A descriptive name (e.g., `facility-config`)
    - **Driver**: Select your database driver from the dropdown, or choose **Custom** and enter the driver class manually
@@ -22,10 +24,17 @@ This page walks through creating your first cache definition and using it from a
 
 4. Leave **Max Size** and **Eviction** at their defaults (10,000 entries and 60 minutes) or adjust as needed.
 
+<img src="images/6.png" width="500" alt="Completed cache definition example">
+
 ## Test Before Saving
 
 - Click **Test Connection** to verify the database is reachable with the provided credentials.
+
+<img src="images/4.png" width="350" alt="Connection test successful">
+
 - Click **Test Query** to run the SQL with a sample key and confirm it returns the expected result.
+
+<img src="images/5.png" width="350" alt="Query test result showing key and value">
 
 Both tests use the values currently entered in the dialog — you do not need to save first.
 
