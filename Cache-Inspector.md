@@ -4,7 +4,7 @@ The Cache Inspector provides a read-only, point-in-time view of a cache's statis
 
 ## Opening the Inspector
 
-Select a cache definition row in the settings panel and click **Show Cache** in the left task pane.
+Select a cache definition row in the settings panel and click **Inspect**.
 
 <img src="images/8.png" width="600" alt="Cache Inspector showing statistics and entries">
 
@@ -29,7 +29,7 @@ Click the **?** button in the top-right corner to display these descriptions in 
 
 ## Entries Table
 
-Below the statistics, a sortable table shows every entry currently in the cache:
+Below the statistics, a table shows the cache entries with server-side sorting, filtering, and pagination:
 
 | Column | Description |
 |--------|-------------|
@@ -38,7 +38,29 @@ Below the statistics, a sortable table shows every entry currently in the cache:
 | Loaded At | Timestamp when the entry was loaded from the database (`yyyy-MM-dd HH:mm:ss`) |
 | Accesses | Number of times this specific entry has been looked up (hits and misses that returned this key) |
 
-Click any column header to sort.
+### Sorting
+
+Click any column header to sort by that column. Click again to reverse the sort direction. Sorting is performed server-side across the full cache, not just the visible page.
+
+### Filtering
+
+Use the filter bar above the entries table to search for entries:
+
+- Select a scope from the dropdown: **Key**, **Value**, or **Both**
+- Type your search text and press **Enter** or click **Apply**
+- Check **Regex** to treat the search text as a regular expression
+
+Filtering is case-insensitive and is performed server-side across the full cache. The status bar shows how many entries matched (e.g., "1–1,000 of 3,200 matches (48,321 total)").
+
+### Pagination
+
+Results are returned in pages of 1,000 entries. Use the **◀** and **▶** buttons at the bottom of the dialog to page through results. The status bar shows the current range (e.g., "1,001–2,000 of 10,000 entries").
+
+## Entry Detail
+
+Double-click any row to open the Entry Detail dialog, which shows the full key, value, loaded-at timestamp, and access count. The value is displayed in a scrollable, word-wrapping text area. Right-click the value area to toggle word wrap.
+
+<img src="images/ed.png" width="500" alt="Entry Detail dialog showing full key and value">
 
 ## Refreshing the Snapshot
 

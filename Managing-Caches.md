@@ -10,10 +10,17 @@ The Cache Manager settings panel displays all cache definitions in a table with 
 | Enabled | Whether the cache is active |
 | Max Size | Maximum number of entries (Guava `maximumSize`) |
 | Eviction (min) | Minutes of inactivity before an entry expires (Guava `expireAfterAccess`) |
+| Size | Current number of entries in the cache |
+| Hit Rate | Percentage of lookups served from cache (e.g., "95.0%") |
+| Evictions | Number of entries removed due to max size or expiration |
 | Memory | Estimated memory usage (B / KB / MB / GB) |
 | Lookups | Total lookup count (hits + misses) since server start |
 
 <img src="images/7.png" width="600" alt="Cache Manager settings panel with definitions table">
+
+## Reloading
+
+Click the refresh icon button (↻) at the right end of the button bar to reload cache definitions and statistics from the server. This updates the table with the latest Size, Hit Rate, and Eviction counts without navigating away.
 
 ## Filtering
 
@@ -51,9 +58,9 @@ Click **Test Connection** to verify the database is reachable with the current d
 
 ### Test Query
 
-Click **Test Query** to run the SQL query with a sample key you provide. The result shows the key and value that would be cached. This does not require saving first.
+Click **Test Query** to run the SQL query with a sample key you provide. The result opens a dialog showing the key and value that would be cached, with the value in a scrollable, word-wrapping text area. This does not require saving first.
 
-<img src="images/5.png" width="350" alt="Query test result showing key and value">
+<img src="images/5.png" width="500" alt="Query test result showing key and value">
 
 ## Editing a Cache Definition
 

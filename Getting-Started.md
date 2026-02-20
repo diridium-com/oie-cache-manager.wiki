@@ -34,7 +34,7 @@ This page walks through creating your first cache definition and using it from a
 
 - Click **Test Query** to run the SQL with a sample key and confirm it returns the expected result.
 
-<img src="images/5.png" width="350" alt="Query test result showing key and value">
+<img src="images/5.png" width="500" alt="Query test result showing key and value">
 
 Both tests use the values currently entered in the dialog — you do not need to save first.
 
