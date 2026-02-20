@@ -44,13 +44,13 @@ Each cache may point at a different database with different capacity. Per-cache 
 
 Many vendors provide API endpoints for their data, and for some use cases those APIs are absolutely the right choice — particularly when the API provides business logic, real-time data, or context that a simple key-value lookup can't capture.
 
-But not every lookup warrants an API call. For relatively static reference data — code tables, facility configs, mapping tables — the data doesn't change often enough to justify the overhead of a network round-trip on every request. A local cache hit is sub-millisecond with no network dependency. An API call, even on a fast local network, adds latency, serialization overhead, and a runtime dependency on the vendor's service being available. When a channel processes high volumes and needs several lookups per message, that cost adds up quickly.
+But not every lookup warrants an API call. For relatively static reference data — code tables, facility configs, mapping tables — the data doesn't change often enough to justify the overhead of a network round-trip on every request. A local cache hit returns in microseconds with no network dependency. An API call, even on a fast local network, adds latency, serialization overhead, and a runtime dependency on the vendor's service being available. When a channel processes high volumes and needs several lookups per message, that cost adds up quickly.
 
 The cache plugin is a good fit when the data is simple, relatively stable, and just needs to be looked up fast — regardless of whether the vendor also offers an API for it.
 
 ## How fast is it?
 
-Cache hits are served directly from memory — no network round-trip, no database query, no connection overhead.
+Cache hits are served directly from memory in microseconds — no network round-trip, no database query, no connection overhead.
 
 The [Cache Inspector](Cache-Inspector) shows real performance numbers: hit rate, average DB load time per miss, and "Est. Without Cache" — the estimated total time if every lookup had gone to the database.
 
