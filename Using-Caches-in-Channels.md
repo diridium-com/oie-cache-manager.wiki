@@ -26,21 +26,20 @@ var value = $g('cache-name').lookup(key);
 
 <img src="images/17.png" width="600" alt="Channel JavaScript editor with cache lookup call">
 
-A cache named `facility-config` is configured with:
+A cache named `zip2` is configured with:
 
 ```sql
-SELECT site_code, config_json FROM facilities WHERE site_code = ?
+SELECT zip, state FROM zip_code_database WHERE zip = ?::integer
 ```
 
 In a channel transformer:
 
 ```javascript
-var siteCode = msg['MSH']['MSH.4']['MSH.4.1'].toString();
-var configJson = $g('facility-config').lookup(siteCode);
+var zip = msg['PID']['PID.11']['PID.11.5'].toString();
+var state = $g('zip2').lookup(zip);
 
-if (configJson != null) {
-    var config = JSON.parse(configJson);
-    // Use config values...
+if (state != null) {
+    // Use the state value...
 }
 ```
 
@@ -50,7 +49,7 @@ If the database is unreachable or the query fails, the `lookup` call throws an e
 
 ```javascript
 try {
-    var value = $g('facility-config').lookup(key);
+    var value = $g('zip2').lookup(key);
 } catch (e) {
     logger.error('Cache lookup failed: ' + e.message);
     // Handle the error — use a default, route to error channel, etc.

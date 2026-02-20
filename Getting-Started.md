@@ -11,16 +11,16 @@ This page walks through creating your first cache definition and using it from a
 <img src="images/3.png" width="500" alt="New Cache Definition dialog">
 
 3. Fill in the cache definition fields:
-   - **Name**: A descriptive name (e.g., `facility-config`)
-   - **Driver**: Select your database driver from the dropdown, or choose **Custom** and enter the driver class manually
-   - **URL**: The JDBC connection URL for your external database
+   - **Name**: A descriptive name (e.g., `zip2`)
+   - **Driver**: Select your database driver from the dropdown (e.g., **PostgreSQL**), or choose **Custom** and enter the driver class manually
+   - **URL**: The JDBC connection URL for your external database (e.g., `jdbc:postgresql://pg1:5432/work`)
    - **Username** / **Password**: Database credentials
    - **SQL**: A parameterized query with `?` as the key placeholder, e.g.:
      ```sql
-     SELECT site_code, config_json FROM facilities WHERE site_code = ?
+     SELECT zip, state FROM zip_code_database WHERE zip = ?::integer
      ```
-   - **Key Column**: The result column to use as the cache key (e.g., `site_code`)
-   - **Value Column**: The result column to use as the cache value (e.g., `config_json`)
+   - **Key Column**: The result column to use as the cache key (e.g., `zip`)
+   - **Value Column**: The result column to use as the cache value (e.g., `state`)
 
 4. Leave **Max Size** and **Eviction** at their defaults (10,000 entries and 60 minutes) or adjust as needed.
 
@@ -47,7 +47,7 @@ Click **Save**. The cache definition appears in the settings table and is immedi
 In any channel's JavaScript context (filter, transformer, preprocessor, etc.):
 
 ```javascript
-var config = $g('facility-config').lookup($('siteCode'));
+var state = $g('zip2').lookup(zip);
 ```
 
 - Returns the cached `String` value, or `null` if the key is not found.
