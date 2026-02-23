@@ -7,7 +7,7 @@
 
 ## Install the Plugin
 
-1. Download the latest `oie-cache-manager-<version>.zip` from the [Releases](https://github.com/diridium-com/the_cache/releases) page.
+1. Download the latest `oie-cache-manager-<version>.zip` from the [Releases](https://github.com/diridium-com/oie-cache-manager/releases) page.
 
 2. Open the OIE Administrator and navigate to **Settings > Extensions**.
 
