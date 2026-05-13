@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Open Integration Engine 4.5.2 or later
+- Open Integration Engine 4.6.0
 - Java 17 or later
 
 ## Install the Plugin

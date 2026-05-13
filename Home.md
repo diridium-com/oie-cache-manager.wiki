@@ -4,6 +4,8 @@ A plugin for [Open Integration Engine](https://github.com/kaur0001/OIE) that pro
 
 The plugin does not own the data — external databases are the source of truth. The cache makes lookups fast.
 
+> Running OIE 4.5.2? Use [v1.0.2](https://github.com/diridium-com/oie-cache-manager/releases/tag/v1.0.2). This release (v1.1.0+) targets OIE 4.6.0.
+
 <img src="images/big.png" width="600" alt="OIE Administrator with Cache Inspector">
 
 ## How It Works
